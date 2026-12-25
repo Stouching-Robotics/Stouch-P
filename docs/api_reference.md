@@ -1,6 +1,15 @@
 # SighTac API 接口参考文档
 
-> 版本: 3.4.0 | 日期: 2026-10-22
+> 版本: 3.4.1 | 日期: 2026-12-24
+
+## 接入说明
+
+本 SDK 为**公开调用接口 + 受保护核心实现**的二次开发包：
+
+- `api/__init__.py` 与 `api/interfaces/*.py` 是明文公开接口，可直接阅读并用于业务集成。
+- `from api import TouchSensor, SensorFunction, Gripper, SensorHand` 是推荐入口。
+- 采集、后处理与多路封装的完整调用示例见 `docs/secondary_development.md` 和
+  `examples/secondary_development.py`。
 
 ---
 
@@ -93,7 +102,7 @@ gripper.close()
 
 **接口文件：** `api/interfaces/hand.py`
 
-**导入：** `from api.interfaces import SensorHand`
+**导入：** `from api import SensorHand`（也可从 `api.interfaces` 导入）
 
 **构造：** `hand = SensorHand({"thumb": 0, "index": 1, "middle": 2, "ring": 3, "little": 4}, mode=0)`
 
@@ -106,7 +115,7 @@ gripper.close()
 
 **典型用法：**
 ```python
-from api.interfaces import SensorHand
+from api import SensorHand
 
 hand = SensorHand({"thumb": 0, "index": 1, "middle": 2, "ring": 3, "little": 4})
 hand.update()
